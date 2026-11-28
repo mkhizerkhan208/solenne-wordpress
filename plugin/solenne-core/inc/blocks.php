@@ -66,7 +66,16 @@ function solenne_register_blocks(): void {
 				'image'    => array( 'type' => 'string', 'default' => '' ),
 				'ctaText'  => array( 'type' => 'string', 'default' => 'Explore residences' ),
 				'ctaUrl'   => array( 'type' => 'string', 'default' => '/residences/' ),
+				'useVideo' => array( 'type' => 'boolean', 'default' => false ),
 				'align'    => array( 'type' => 'string', 'default' => 'full' ),
+			),
+		),
+		'film-tour'           => array(
+			'title'      => 'Film tour (real footage, scroll-driven)',
+			'attributes' => array(
+				'eyebrow' => array( 'type' => 'string', 'default' => 'The film · A Los Angeles residence' ),
+				'heading' => array( 'type' => 'string', 'default' => 'Walk through it, before you walk through it.' ),
+				'align'   => array( 'type' => 'string', 'default' => 'full' ),
 			),
 		),
 		'villa-flythrough'    => array(

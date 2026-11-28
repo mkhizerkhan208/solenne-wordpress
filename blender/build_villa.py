@@ -148,7 +148,7 @@ box("Balustrade", (UX1 - UX0, 0.04, 1.05), ((UX0 + UX1) / 2, UY0 - 1.35, Z2 + 0.
 box("Chimney", (1.4, 1.4, 8.8), (-6.5, 6.0, 4.4), M["stone"])
 
 # ---------- interior: living room ----------
-box("Rug", (6.5, 4.2, 0.03), (-3.5, 1.2, FL + 0.02), M["fabric"])
+box("Rug", (6.5, 4.2, 0.03), (-3.5, 1.2, FL + 0.04), M["fabric"])
 box("SofaBase", (4.6, 1.1, 0.42), (-3.5, 3.3, FL + 0.21), M["fabric"], 0.08)
 box("SofaBack", (4.6, 0.3, 0.75), (-3.5, 3.85, FL + 0.55), M["fabric"], 0.08)
 box("SofaArmL", (0.3, 1.1, 0.6), (-5.95, 3.3, FL + 0.3), M["fabric"], 0.06)

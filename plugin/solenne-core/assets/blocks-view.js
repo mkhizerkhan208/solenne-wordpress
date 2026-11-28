@@ -15,6 +15,8 @@
 	/* ---------- Cinematic hero ---------- */
 	function hero(root) {
 		root.classList.add('is-in');
+		const hv = root.querySelector('video[data-s-hero-img]');
+		if (hv && !reduced) { const pr = hv.play(); if (pr) pr.catch(() => {}); }
 		const frame = $('[data-s-hero-frame]', root);
 		const img = $('[data-s-hero-img]', root);
 		if (reduced || !frame) return;
@@ -53,6 +55,41 @@
 			},
 		});
 		$$('.s-feat-card__media img', track).forEach((im) => gsap.fromTo(im, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: () => '+=' + distance(), scrub: true } }));
+	}
+
+	/* ---------- Film tour: one real clip per scroll step ---------- */
+	function film(root) {
+		const clips = $$('.s-film__clip', root);
+		const caps = $$('.s-film__cap', root);
+		const ticks = $$('.s-film__rail li', root);
+		const n = clips.length;
+		let current = -1;
+		const load = (i) => { const v = clips[i]; if (v && !v.getAttribute('src') && v.dataset.src) { v.src = v.dataset.src; v.load(); } };
+		const show = (i) => {
+			if (i === current) return;
+			current = i;
+			clips.forEach((v, k) => {
+				const on = k === i;
+				v.classList.toggle('is-active', on);
+				if (on) { load(k); const pr = v.play(); if (pr) pr.catch(() => {}); }
+				else if (!v.paused) setTimeout(() => { if (!v.classList.contains('is-active')) v.pause(); }, 900);
+			});
+			caps.forEach((c, k) => c.classList.toggle('is-active', k === i));
+			ticks.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.classList.toggle('is-past', k < i); });
+			load(i + 1); // pre-load the next scene so the crossfade never waits
+		};
+		const onScroll = () => {
+			const r = root.getBoundingClientRect();
+			const p = Math.min(0.9999, Math.max(0, -r.top / (r.height - innerHeight)));
+			root.style.setProperty('--film-p', p.toFixed(4));
+			show(Math.floor(p * n));
+		};
+		new IntersectionObserver(([e]) => {
+			if (e.isIntersecting) { load(0); onScroll(); }
+			else clips.forEach((v) => v.pause());
+		}, { rootMargin: '300px' }).observe(root);
+		addEventListener('scroll', onScroll, { passive: true });
+		if (window.solenneLenis) window.solenneLenis.on('scroll', onScroll);
 	}
 
 	/* ---------- Maps (Leaflet) ---------- */
@@ -302,6 +339,7 @@
 	const init = () => {
 		$$('[data-s-hero]').forEach(hero);
 		$$('[data-s-featured]').forEach(featured);
+		$$('[data-s-film]').forEach(film);
 		$$('[data-s-explorer]').forEach(explorer);
 		$$('[data-s-locmap]').forEach(locationMap);
 		$$('[data-s-gallery]').forEach(gallery);

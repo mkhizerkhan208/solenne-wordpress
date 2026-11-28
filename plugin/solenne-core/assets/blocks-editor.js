@@ -11,7 +11,8 @@
 
 	// attr, control, label, extra
 	const controls = {
-		'cinematic-hero': [['eyebrow', 'text', 'Eyebrow'], ['heading', 'text', 'Headline'], ['text', 'area', 'Intro'], ['image', 'image', 'Background image'], ['ctaText', 'text', 'Button label'], ['ctaUrl', 'text', 'Button link']],
+		'cinematic-hero': [['eyebrow', 'text', 'Eyebrow'], ['heading', 'text', 'Headline'], ['text', 'area', 'Intro'], ['image', 'image', 'Background image'], ['ctaText', 'text', 'Button label'], ['ctaUrl', 'text', 'Button link'], ['useVideo', 'toggle', 'Use the aerial film instead of the image']],
+		'film-tour': [['eyebrow', 'text', 'Eyebrow'], ['heading', 'text', 'Heading']],
 		'villa-flythrough': [['eyebrow', 'text', 'Eyebrow'], ['heading', 'text', 'Heading'], ['model', 'text', 'GLB model URL (blank = theme model)']],
 		'featured-residences': [['heading', 'text', 'Heading'], ['count', 'range', 'Residences to show', { min: 2, max: 12 }]],
 		'residence-explorer': [['perPage', 'range', 'Residences per page', { min: 3, max: 24, step: 3 }], ['showMap', 'toggle', 'Show map view']],

@@ -86,7 +86,7 @@ function init(root) {
 	sun.shadow.mapSize.set(2048, 2048);
 	Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 220 });
 	sun.shadow.bias = -0.0004;
-	sun.shadow.normalBias = 0.03;
+	sun.shadow.normalBias = 0.06;
 	scene.add(sun, sun.target);
 	const interior = [
 		new THREE.PointLight(0xffb46b, 0, 16, 1.6), // living
