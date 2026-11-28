@@ -1,0 +1,73 @@
+<!-- wp:template-part {"slug":"header","tagName":"div","className":"s-header-wrap"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"main","className":"s-main s-residence","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"constrained","wideSize":"1440px"}} -->
+<main class="wp-block-group s-main s-residence" id="main">
+
+	<!-- wp:group {"align":"wide","className":"s-residence__head","style":{"spacing":{"padding":{"top":"calc(var(--wp--custom--header-height) + var(--wp--preset--spacing--50))","bottom":"var:preset|spacing|40"}}},"layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"bottom","flexWrap":"wrap"}} -->
+	<div class="wp-block-group alignwide s-residence__head">
+		<!-- wp:group {"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:post-terms {"term":"solenne_location","className":"is-style-eyebrow"} /-->
+			<!-- wp:post-title {"level":1,"className":"s-residence__title is-style-reveal","fontSize":"huge"} /-->
+		</div>
+		<!-- /wp:group -->
+		<!-- wp:post-excerpt {"className":"s-residence__excerpt"} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:solenne/residence-gallery {"align":"full"} /-->
+
+	<!-- wp:columns {"align":"wide","className":"s-residence__body","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":{"left":"var:preset|spacing|60"}}}} -->
+	<div class="wp-block-columns alignwide s-residence__body" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+		<!-- wp:column {"width":"42%"} -->
+		<div class="wp-block-column" style="flex-basis:42%">
+			<!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">The residence</p><!-- /wp:paragraph -->
+			<!-- wp:post-content {"className":"s-residence__content","layout":{"type":"default"}} /-->
+		</div>
+		<!-- /wp:column -->
+		<!-- wp:column -->
+		<div class="wp-block-column">
+			<!-- wp:solenne/residence-specs /-->
+		</div>
+		<!-- /wp:column -->
+	</div>
+	<!-- /wp:columns -->
+
+	<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"ivory","layout":{"type":"constrained","wideSize":"1440px"}} -->
+	<div class="wp-block-group alignfull has-ivory-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+		<!-- wp:solenne/residence-map {"align":"wide"} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)">
+		<!-- wp:solenne/mortgage-calculator /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+		<!-- wp:solenne/viewing-form /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|70"}}},"backgroundColor":"ink","textColor":"ivory","layout":{"type":"constrained","wideSize":"1440px"}} -->
+	<div class="wp-block-group alignfull has-ivory-color has-ink-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--70)">
+		<!-- wp:heading {"align":"wide","className":"is-style-reveal alignwide","fontSize":"x-large"} -->
+		<h2 class="wp-block-heading alignwide is-style-reveal has-x-large-font-size">You may also <em>consider</em></h2>
+		<!-- /wp:heading -->
+		<!-- wp:query {"queryId":11,"query":{"perPage":3,"pages":0,"offset":0,"postType":"solenne_property","order":"desc","orderBy":"date","inherit":false,"exclude":[]},"align":"wide","className":"s-related"} -->
+		<div class="wp-block-query alignwide s-related">
+			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5","className":"s-related__img"} /-->
+				<!-- wp:post-terms {"term":"solenne_location","className":"is-style-eyebrow"} /-->
+				<!-- wp:post-title {"isLink":true,"level":3} /-->
+			<!-- /wp:post-template -->
+		</div>
+		<!-- /wp:query -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

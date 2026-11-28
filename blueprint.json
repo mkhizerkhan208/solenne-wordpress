@@ -1,0 +1,12 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": true },
+	"login": true,
+	"steps": [
+		{ "step": "activatePlugin", "pluginPath": "solenne-core/solenne-core.php" },
+		{ "step": "activateTheme", "themeFolderName": "solenne" },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; solenne_seed_demo(); echo 'seeded';" }
+	]
+}

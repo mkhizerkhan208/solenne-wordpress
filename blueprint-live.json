@@ -1,0 +1,13 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": { "title": "Solenne Estates", "description": "Premium WordPress block theme + plugin for luxury real estate.", "author": "Axelink Systems" },
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": true },
+	"login": true,
+	"steps": [
+		{ "step": "installPlugin", "pluginData": { "resource": "git:directory", "url": "https://github.com/mkhizerkhan208/solenne-wordpress", "ref": "main", "refType": "branch", "path": "plugin/solenne-core" }, "options": { "activate": true, "targetFolderName": "solenne-core" } },
+		{ "step": "installTheme", "themeData": { "resource": "git:directory", "url": "https://github.com/mkhizerkhan208/solenne-wordpress", "ref": "main", "refType": "branch", "path": "theme/solenne" }, "options": { "activate": true, "targetFolderName": "solenne" } },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; solenne_seed_demo();" }
+	]
+}

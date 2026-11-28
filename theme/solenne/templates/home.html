@@ -1,0 +1,38 @@
+<!-- wp:template-part {"slug":"header","tagName":"div","className":"s-header-wrap"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"main","className":"s-main","style":{"spacing":{"padding":{"top":"calc(var(--wp--custom--header-height) + var(--wp--preset--spacing--60))","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained","wideSize":"1440px"}} -->
+<main class="wp-block-group s-main" id="main" style="padding-top:calc(var(--wp--custom--header-height) + var(--wp--preset--spacing--60));padding-bottom:var(--wp--preset--spacing--70)">
+	<!-- wp:group {"align":"wide","className":"s-pagehead","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|50"}}},"layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"bottom","flexWrap":"wrap"}} -->
+	<div class="wp-block-group alignwide s-pagehead">
+		<!-- wp:group {"layout":{"type":"default"}} -->
+		<div class="wp-block-group">
+			<!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">Market notes, places &amp; architecture</p><!-- /wp:paragraph -->
+			<!-- wp:heading {"level":1,"className":"is-style-reveal","fontSize":"huge"} --><h1 class="wp-block-heading is-style-reveal has-huge-font-size">Journal</h1><!-- /wp:heading -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:query {"queryId":2,"query":{"inherit":true},"align":"wide","className":"s-posts s-posts--journal"} -->
+	<div class="wp-block-query alignwide s-posts s-posts--journal">
+		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+			<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5"} /-->
+			<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+			<div class="wp-block-group">
+				<!-- wp:post-terms {"term":"category","className":"is-style-eyebrow"} /-->
+				<!-- wp:post-date {"fontSize":"small","className":"s-muted"} /-->
+			</div>
+			<!-- /wp:group -->
+			<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"large"} /-->
+			<!-- wp:post-excerpt {"className":"s-muted"} /-->
+		<!-- /wp:post-template -->
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->
