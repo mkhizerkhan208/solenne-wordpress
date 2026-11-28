@@ -27,7 +27,7 @@ function init(root) {
 		root.classList.add('is-fallback');
 		return;
 	}
-	renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+	renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.5));
 	renderer.outputColorSpace = THREE.SRGBColorSpace;
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.toneMappingExposure = 1.05;
@@ -134,12 +134,14 @@ function init(root) {
 	);
 
 	/* ---------- Camera path (Blender coordinates for readability) ---------- */
+	// One continuous, gently curving glide (centripetal spline = no overshoot). The look-target always stays
+	// several metres ahead of the camera, so the view never whips round, even indoors.
 	const pos = new THREE.CatmullRomCurve3([
-		B(44, -56, 30), B(30, -38, 15), B(16, -26, 6.5), B(5, -18, 2.6), B(-1, -11, 2.0), B(-2.5, -4.6, 1.9), B(-3, -0.5, 1.95), B(0.5, 2.2, 2.05), B(2.5, 0.2, 2.1),
-	], false, 'catmullrom', 0.35);
+		B(44, -56, 30), B(30, -40, 16), B(17, -27, 7), B(7, -18.5, 3), B(1, -12, 2.2), B(-1.5, -6.5, 2.0), B(-1.6, -2.6, 2.1), B(0.4, -1.4, 2.35),
+	], false, 'centripetal');
 	const look = new THREE.CatmullRomCurve3([
-		B(1, 1, 2.5), B(0, 0, 2.5), B(-1, -2, 2.4), B(-2, 0, 2.2), B(-3, 3, 1.9), B(-4, 5, 1.6), B(1, 4, 1.6), B(6, 3, 1.5), B(-6.5, 5, 1.6),
-	], false, 'catmullrom', 0.35);
+		B(0, 0, 2.5), B(-0.5, 0, 2.4), B(-1.5, 0.5, 2.2), B(-2.5, 1.5, 2.0), B(-3.5, 3, 1.7), B(-4.5, 4, 1.55), B(-5.5, 4.6, 1.45), B(-6.5, 5, 1.35),
+	], false, 'centripetal');
 
 	/* ---------- Time of day palette ---------- */
 	const keys = [
@@ -206,25 +208,44 @@ function init(root) {
 	current = target;
 
 	const tmpL = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-	const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+	const lookM = new THREE.Matrix4(), targetQ = new THREE.Quaternion();
+	const ease = (t) => t * t * (3 - 2 * t); // gentle in/out, no sudden acceleration
+	const damp = (k, dt) => 1 - Math.exp(-k * dt); // frame-rate independent smoothing
+
+	// Adaptive quality: if frames run slow (integrated GPUs), step down resolution → bloom → shadows.
+	let frameAvg = 16, frames = 0, tier = 0;
+	const degrade = () => {
+		tier++;
+		if (tier === 1) { renderer.setPixelRatio(1); resize(); }
+		else if (tier === 2) { composer.passes.forEach((pass) => { if (pass === bloom) pass.enabled = false; }); }
+		else if (tier === 3) { renderer.shadowMap.enabled = false; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); }
+	};
+	let placed = false;
 
 	function frame(now) {
 		requestAnimationFrame(frame);
-		const dt = Math.min(0.05, (now - last) / 1000);
+		const raw = now - last;
+		const dt = Math.min(0.05, raw / 1000);
 		last = now;
 		if (!visible) return;
-		current += (target - current) * (reduced ? 1 : 1 - Math.pow(0.002, dt));
-		smx += (mx - smx) * 0.05; smy += (my - smy) * 0.05;
+		if (raw < 200) { frameAvg += (raw - frameAvg) * 0.05; if (++frames > 90 && frameAvg > 26 && tier < 3) { degrade(); frames = 0; } }
+
+		current += (target - current) * (reduced ? 1 : damp(5, dt));
+		smx += (mx - smx) * damp(2.5, dt);
+		smy += (my - smy) * damp(2.5, dt);
 		const p = ease(current);
 		pos.getPointAt(p, camera.position);
 		look.getPointAt(p, tmpL);
-		// Subtle handheld drift + pointer parallax (fades out indoors so walls stay put).
-		const drift = reduced ? 0 : 1;
+		// Very small pointer parallax outdoors only; none once inside, so walls and furniture stay rock-steady.
+		const amp = reduced ? 0 : THREE.MathUtils.lerp(0.8, 0, THREE.MathUtils.smoothstep(p, 0.4, 0.75));
 		right.subVectors(tmpL, camera.position).cross(up).normalize();
-		const amp = THREE.MathUtils.lerp(2.2, 0.25, p) * drift;
-		camera.position.addScaledVector(right, smx * amp + Math.sin(now * 0.0004) * 0.06 * drift);
-		camera.position.y += -smy * amp * 0.4 + Math.sin(now * 0.0006) * 0.04 * drift;
-		camera.lookAt(tmpL);
+		camera.position.addScaledVector(right, smx * amp);
+		camera.position.y -= smy * amp * 0.35;
+		// Turn smoothly toward the look target instead of snapping to it.
+		lookM.lookAt(camera.position, tmpL, up);
+		targetQ.setFromRotationMatrix(lookM);
+		if (!placed || reduced) { camera.quaternion.copy(targetQ); placed = true; }
+		else camera.quaternion.slerp(targetQ, damp(6, dt));
 		applyTime(current);
 		if (water && !reduced) water.clearcoatRoughness = 0.05 + Math.sin(now * 0.002) * 0.03;
 
