@@ -2,7 +2,7 @@
 
 A luxury real-estate website built as a **custom WordPress block theme + companion plugin**, from scratch, with no page builder and no premium plugins. It was made as a showcase by [Axelink Systems](https://axelink-systems.axelinksystems.workers.dev). *Solenne Estates is a fictional brand.*
 
-▶ **[Open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/mkhizerkhan208/solenne-wordpress/main/blueprint-live.json)**. It runs the full site, including wp-admin, in your browser through WordPress Playground. The first load takes about 30–60 seconds while WordPress boots and imports the demo content.
+▶ **[Open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/mkhizerkhan208/solenne-wordpress/main/blueprint-live.json)**. It runs the full site, including wp-admin, in your browser through WordPress Playground. The first load takes about 1–2 minutes while WordPress boots and imports the demo content.
 
 ## What's inside
 
