@@ -189,3 +189,44 @@ html.is-leaving .s-curtain { transform: none; transition: transform .7s var(--ea
 /* Editor: show reveal headings normally. */
 .editor-styles-wrapper .is-style-reveal .s-line > span, .editor-styles-wrapper [data-s-reveal] { transform: none !important; opacity: 1 !important; }
 .editor-styles-wrapper .s-header-wrap { position: relative; }
+
+/* ================= Phase 2 — FX layer ================= */
+/* Film grain */
+body::after { content: ""; position: fixed; inset: -50%; z-index: 9990; pointer-events: none; opacity: .045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: s-grain 1.2s steps(6) infinite; }
+@keyframes s-grain { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,1%); } }
+
+/* WebGL hover / slide canvas */
+.s-fxgl { position: fixed; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease); }
+.s-fxgl.is-on { opacity: 1; }
+.s-fxgl.is-slide { z-index: 3; transition: none; }
+
+/* Hero letters */
+.s-hero__title--chars .s-word { overflow: visible; }
+.s-hero__title--chars .s-word > span { transform: none !important; transition: none !important; }
+.s-ch { display: inline-block; opacity: 0; filter: blur(10px); transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1.3); transition: transform 1.6s var(--ease), opacity 1.2s var(--ease), filter 1.4s var(--ease); transition-delay: calc(.25s + var(--k) * .035s); }
+.s-hero.is-in .s-ch { opacity: 1; filter: none; transform: none; }
+
+/* Footer wordmark letters */
+.s-footer__word span { display: inline-block; transition: transform .6s var(--ease), color .6s var(--ease); will-change: transform; }
+
+/* Marquee */
+.s-marquee { overflow: hidden; padding: clamp(28px, 4vw, 56px) 0; border-block: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.s-marquee__track { display: inline-flex; white-space: nowrap; will-change: transform; }
+.s-marquee__track span { font: 300 clamp(56px, 9vw, 150px)/1 var(--wp--preset--font-family--display); letter-spacing: -.02em; padding-right: .5em; }
+.s-marquee__track em { color: var(--brass); }
+
+/* Sound toggle */
+.s-sound { position: fixed; left: 20px; bottom: 20px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--paper) 80%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--ink); font: 600 10px/1 var(--wp--preset--font-family--body); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; mix-blend-mode: normal; }
+.s-sound__bars { display: inline-flex; gap: 2px; align-items: end; height: 12px; }
+.s-sound__bars i { width: 2px; height: 3px; background: currentColor; border-radius: 1px; transition: height .3s; }
+.s-sound.is-on .s-sound__bars i { animation: s-eq 1s ease-in-out infinite; }
+.s-sound.is-on .s-sound__bars i:nth-child(2) { animation-delay: .15s; } .s-sound.is-on .s-sound__bars i:nth-child(3) { animation-delay: .3s; } .s-sound.is-on .s-sound__bars i:nth-child(4) { animation-delay: .45s; }
+@keyframes s-eq { 0%,100% { height: 3px; } 50% { height: 12px; } }
+@media (max-width: 760px) { .s-sound__label { display: none; } .s-sound { left: 12px; bottom: 12px; padding: 10px; } }
+
+/* Shared-element page transition (photo expands, next page settles it into place) — see main.js */
+.s-fly { position: fixed; z-index: 9996; background: #0e0e0c center / cover no-repeat; border-radius: 4px; pointer-events: none; transition: left .9s cubic-bezier(.7,0,.2,1), top .9s cubic-bezier(.7,0,.2,1), width .9s cubic-bezier(.7,0,.2,1), height .9s cubic-bezier(.7,0,.2,1), border-radius .9s, opacity .6s ease; }
+.s-fly.is-gone { opacity: 0; }
+html.s-arriving::after { content: ""; position: fixed; inset: 0; z-index: 9996; background: #0e0e0c var(--s-arrive) center / cover no-repeat; }
+html.is-expanding .s-main > *, html.is-expanding .s-header-wrap { opacity: 0; transition: opacity .6s ease .15s; }
+@media (prefers-reduced-motion: reduce) { body::after { display: none; } }

@@ -32,6 +32,7 @@ add_action(
 		wp_register_script( 'gsap-scrolltrigger', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js', array( 'gsap' ), '3.12.5', array( 'in_footer' => true ) );
 		wp_register_script( 'lenis', 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js', array(), '1.1.13', array( 'in_footer' => true ) );
 		wp_enqueue_script( 'solenne', get_theme_file_uri( 'assets/js/main.js' ), array( 'gsap', 'gsap-scrolltrigger', 'lenis' ), $v, array( 'in_footer' => true ) );
+		wp_enqueue_script( 'solenne-fx', get_theme_file_uri( 'assets/js/fx.js' ), array( 'solenne' ), $v, array( 'in_footer' => true ) );
 	}
 );
 
@@ -40,6 +41,8 @@ add_action(
 	static function () {
 		echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net">' . "\n";
 		echo '<meta name="theme-color" content="#0e0e0c">' . "\n";
+		// Arriving from a residence card: keep the expanded photo on screen from the very first paint (see main.js).
+		echo "<script>(function(){try{var s=sessionStorage.getItem('s-expand');if(!s)return;sessionStorage.removeItem('s-expand');var h=document.documentElement;h.classList.add('s-arriving','s-seen','is-loaded');h.dataset.arrive=s;h.style.setProperty('--s-arrive','url(\"'+s.replace(/\"/g,'')+'\")');}catch(e){}})();</script>\n";
 	},
 	1
 );

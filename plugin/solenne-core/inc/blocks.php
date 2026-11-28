@@ -31,6 +31,22 @@ function solenne_register_blocks(): void {
 		true
 	);
 
+	// ES modules (WP 6.5+ Script Modules API): Three.js from a CDN, mapped through WordPress's import map.
+	if ( function_exists( 'wp_register_script_module' ) ) {
+		wp_register_script_module( 'three', 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js', array(), '0.169.0' );
+		wp_register_script_module( 'three/addons/loaders/GLTFLoader.js', 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/loaders/GLTFLoader.js', array( 'three' ), '0.169.0' );
+		wp_register_script_module( 'three/addons/environments/RoomEnvironment.js', 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/environments/RoomEnvironment.js', array( 'three' ), '0.169.0' );
+		foreach ( array( 'postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/OutputPass.js' ) as $addon ) {
+			wp_register_script_module( 'three/addons/' . $addon, 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/' . $addon, array( 'three' ), '0.169.0' );
+		}
+		wp_register_script_module(
+			'solenne-villa',
+			SOLENNE_CORE_URL . 'assets/villa.js',
+			array( 'three', 'three/addons/loaders/GLTFLoader.js', 'three/addons/environments/RoomEnvironment.js', 'three/addons/postprocessing/EffectComposer.js', 'three/addons/postprocessing/RenderPass.js', 'three/addons/postprocessing/UnrealBloomPass.js', 'three/addons/postprocessing/OutputPass.js' ),
+			$v
+		);
+	}
+
 	$map_view = array( 'solenne-leaflet', 'solenne-blocks-view' );
 	$common   = array(
 		'category'             => 'solenne',
@@ -51,6 +67,15 @@ function solenne_register_blocks(): void {
 				'ctaText'  => array( 'type' => 'string', 'default' => 'Explore residences' ),
 				'ctaUrl'   => array( 'type' => 'string', 'default' => '/residences/' ),
 				'align'    => array( 'type' => 'string', 'default' => 'full' ),
+			),
+		),
+		'villa-flythrough'    => array(
+			'title'      => '3D residence fly-through',
+			'attributes' => array(
+				'eyebrow' => array( 'type' => 'string', 'default' => 'Signature residence · The Glasshouse' ),
+				'heading' => array( 'type' => 'string', 'default' => 'Step inside before you visit.' ),
+				'model'   => array( 'type' => 'string', 'default' => '' ),
+				'align'   => array( 'type' => 'string', 'default' => 'full' ),
 			),
 		),
 		'featured-residences' => array(

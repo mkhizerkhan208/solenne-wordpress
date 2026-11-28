@@ -290,3 +290,35 @@
 	.s-hero__img { transform: none !important; }
 	.s-hero { height: 100vh; }
 }
+
+/* ---------- 3D villa fly-through ---------- */
+.s-villa { position: relative; height: 640vh; margin-block: 0 !important; background: #0b0d14; color: var(--s-ivory); }
+.s-villa__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.s-villa__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.6s var(--s-ease); }
+.s-villa.is-ready .s-villa__canvas { opacity: 1; }
+.s-villa.is-fallback .s-villa__sticky { background: url("../../../themes/solenne/assets/img/u07.jpg") center / cover; }
+.s-villa__vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(5,6,10,.55) 100%), linear-gradient(180deg, rgba(5,6,10,.45), transparent 22%, transparent 70%, rgba(5,6,10,.6)); }
+.s-villa__loader { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; gap: 14px; justify-items: center; font: 600 10px/1 var(--s-body); letter-spacing: .3em; text-transform: uppercase; color: var(--s-sand); transition: opacity .8s var(--s-ease); }
+.s-villa__loader i { width: 160px; height: 1px; background: rgba(244,239,231,.2); display: block; }
+.s-villa__loader b { display: block; height: 100%; background: var(--s-brass); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.s-villa__loader.is-done { opacity: 0; pointer-events: none; }
+.s-villa__head { position: absolute; top: calc(var(--wp--custom--header-height, 84px) + 4vh); left: var(--s-gutter); max-width: 620px; opacity: calc(1 - var(--villa-p, 0) * 6); transform: translateY(calc(var(--villa-p, 0) * -120px)); }
+.s-villa__title { font: 300 clamp(44px, 6.4vw, 108px)/.95 var(--s-display); margin: 0; letter-spacing: -.02em; text-shadow: 0 2px 40px rgba(0,0,0,.25); }
+.s-villa__chapters { list-style: none; margin: 0; padding: 0; position: absolute; right: var(--s-gutter); bottom: 12vh; width: min(380px, 80vw); }
+.s-villa__chapter { position: absolute; right: 0; bottom: 0; width: 100%; opacity: 0; transform: translateY(24px); filter: blur(6px); transition: opacity .9s var(--s-ease), transform .9s var(--s-ease), filter .9s var(--s-ease); padding: 26px 28px; border-radius: 6px; background: rgba(10,12,18,.42); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(244,239,231,.1); }
+.s-villa__chapter.is-active { opacity: 1; transform: none; filter: none; }
+.s-villa__num { font: 600 11px/1 var(--s-body); letter-spacing: .24em; color: var(--s-brass); }
+.s-villa__chapter h3 { font: 400 34px/1.05 var(--s-display); margin: 10px 0 8px; }
+.s-villa__chapter p { margin: 0; font: 400 14px/1.6 var(--s-body); color: rgba(244,239,231,.78); }
+.s-villa__rail { position: absolute; left: var(--s-gutter); bottom: 12vh; width: 1px; height: 22vh; background: rgba(244,239,231,.18); }
+.s-villa__rail span { display: block; height: 100%; background: var(--s-brass); transform: scaleY(0); transform-origin: top; }
+.s-villa__credit { position: absolute; left: calc(var(--s-gutter) + 20px); bottom: 12vh; margin: 0; font: 600 10px/1 var(--s-body); letter-spacing: .24em; text-transform: uppercase; color: rgba(244,239,231,.55); writing-mode: vertical-rl; transform: rotate(180deg); }
+@media (max-width: 760px) {
+	.s-villa { height: 520vh; }
+	.s-villa__chapters { left: 16px; right: 16px; width: auto; bottom: 6vh; }
+	.s-villa__chapter { left: 0; right: 0; width: auto; padding: 20px; }
+	.s-villa__head { right: var(--s-gutter); }
+	.s-villa__rail, .s-villa__credit { display: none; }
+}
+.solenne-editor-preview .s-villa { height: 70vh; }
+.solenne-editor-preview .s-villa__sticky { position: relative; height: 70vh; background: url("../../../themes/solenne/assets/img/u07.jpg") center / cover; }

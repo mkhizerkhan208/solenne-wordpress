@@ -7,6 +7,19 @@ A luxury real-estate website built as a **custom WordPress block theme + compani
 ## What's inside
 
 ### Front end
+- **Real-time 3D fly-through (Phase 2)**:
+  - The villa was modelled procedurally in **Blender** (`blender/build_villa.py`) and exported to GLB.
+  - It renders in Three.js with soft shadows, bloom and a custom sky shader.
+  - Scrolling flies the camera from an aerial approach, over the pool and through the glass into the living room, while the light moves from golden hour to night and the interiors light up.
+- **WebGL effects**:
+  - Liquid, chromatic hover distortion on every residence photograph.
+  - A noise-driven liquid dissolve between gallery photographs.
+- **Shared-element page transitions**: a residence card's photo expands to full screen and settles into the residence page's lead photograph. It works in every browser at any server speed.
+- **Typography choreography**:
+  - Hero letters assemble from scattered, blurred positions.
+  - Labels scramble into place.
+  - The footer wordmark leans away from the cursor.
+- **Velocity marquee, film grain**, and optional **sound design** (synthesised with WebAudio, off by default, toggle in the corner).
 - **Cinematic hero**: a framed photograph opens to full-bleed as you scroll, with a masked line-by-line headline reveal.
 - **Horizontal featured collection**: pinned and scroll-driven (GSAP ScrollTrigger), with inner-image parallax and a progress bar.
 - **Live residence explorer**:

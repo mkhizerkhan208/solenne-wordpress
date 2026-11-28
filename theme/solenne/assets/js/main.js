@@ -64,10 +64,53 @@
 			if (url.origin !== location.origin || url.pathname.startsWith('/wp-admin') || url.pathname.startsWith('/wp-login') || (url.pathname === location.pathname && url.hash)) return;
 			if (url.href === location.href) return;
 			e.preventDefault();
+			// Shared-element transition: a residence photo expands to fill the screen, then the next page
+			// picks it up and settles it into its lead photograph (works in every browser, at any server speed).
+			const img = url.pathname.startsWith('/residence/') && a.querySelector('.s-card__media img, .s-feat-card__media img, .wp-block-post-featured-image img');
+			if (img && img.complete) {
+				const r = img.getBoundingClientRect();
+				const src = img.currentSrc || img.src;
+				const fly = document.createElement('div');
+				fly.className = 's-fly';
+				fly.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background-image:url("${src}")`;
+				document.body.appendChild(fly);
+				try { sessionStorage.setItem('s-expand', src); } catch (err) { /* ignore */ }
+				html.classList.add('is-expanding');
+				requestAnimationFrame(() => requestAnimationFrame(() => {
+					fly.style.cssText += ';left:0;top:0;width:100vw;height:100vh;border-radius:0';
+				}));
+				setTimeout(() => { location.href = url.href; }, 900);
+				return;
+			}
 			html.classList.add('is-leaving');
 			setTimeout(() => { location.href = url.href; }, 650);
 		});
-		addEventListener('pageshow', (e) => { if (e.persisted) html.classList.remove('is-leaving'); });
+		addEventListener('pageshow', (e) => { if (e.persisted) { html.classList.remove('is-leaving', 'is-expanding'); document.querySelectorAll('.s-fly').forEach((f) => f.remove()); } });
+	}
+
+	/* ---------- Arrival: settle the expanded photo into this page's lead photograph ---------- */
+	if (html.classList.contains('s-arriving')) {
+		const src = html.dataset.arrive;
+		const land = () => {
+			const fly = document.createElement('div');
+			fly.className = 's-fly';
+			fly.style.cssText = `left:0;top:0;width:100vw;height:100vh;border-radius:0;background-image:url("${src}");transition:none`;
+			document.body.appendChild(fly);
+			html.classList.remove('s-arriving');
+			const lead = document.querySelector('.s-gallery__item img');
+			requestAnimationFrame(() => requestAnimationFrame(() => {
+				fly.style.transition = '';
+				if (lead) {
+					const r = lead.getBoundingClientRect();
+					fly.style.cssText += `;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:0`;
+					setTimeout(() => { fly.classList.add('is-gone'); setTimeout(() => fly.remove(), 600); }, 950);
+				} else {
+					fly.classList.add('is-gone');
+					setTimeout(() => fly.remove(), 700);
+				}
+			}));
+		};
+		document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', land) : land();
 	}
 
 	/* ---------- Header: solid after scrolling, hides on the way down ---------- */
