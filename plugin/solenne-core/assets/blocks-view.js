@@ -153,8 +153,11 @@
 		const renderCount = () => { count.textContent = state.total === 1 ? '1 residence' : `${state.total} residences`; };
 
 		const drawMap = () => {
-			if (!mapEl || !window.L) return;
+			// Only build/refresh the map while it is visible: Leaflet measures its container, and a hidden
+			// (display:none) container has no size, which leaves it zoomed out to the whole world.
+			if (!mapEl || !window.L || stage.dataset.sStage !== 'map') return;
 			if (!map) map = makeMap(mapEl);
+			map.invalidateSize();
 			if (layer) layer.remove();
 			layer = window.L.featureGroup();
 			state.items.filter((d) => d.lat && d.lng).forEach((d) => {
@@ -163,8 +166,7 @@
 					.addTo(layer);
 			});
 			layer.addTo(map);
-			if (layer.getLayers().length) map.fitBounds(layer.getBounds().pad(0.25), { maxZoom: 12 });
-			setTimeout(() => map.invalidateSize(), 50);
+			if (layer.getLayers().length) map.fitBounds(layer.getBounds().pad(0.25), { maxZoom: 12, animate: false });
 		};
 
 		const load = async (append) => {
