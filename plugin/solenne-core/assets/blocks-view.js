@@ -16,7 +16,10 @@
 	function hero(root) {
 		root.classList.add('is-in');
 		const hv = root.querySelector('video[data-s-hero-img]');
-		if (hv && !reduced) { const pr = hv.play(); if (pr) pr.catch(() => {}); }
+		if (hv && !reduced) {
+			const start = () => { if (hv.dataset.src && !hv.src) hv.src = hv.dataset.src; const pr = hv.play(); if (pr) pr.catch(() => {}); };
+			if (document.readyState === 'complete') setTimeout(start, 300); else addEventListener('load', () => setTimeout(start, 300), { once: true });
+		}
 		const frame = $('[data-s-hero-frame]', root);
 		const img = $('[data-s-hero-img]', root);
 		if (reduced || !frame) return;

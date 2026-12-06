@@ -21,7 +21,7 @@
 		<!-- wp:column {"verticalAlignment":"bottom"} -->
 		<div class="wp-block-column is-vertically-aligned-bottom">
 			<!-- wp:image {"aspectRatio":"3/4","scale":"cover","sizeSlug":"large","className":"is-style-parallax s-intro__img"} -->
-			<figure class="wp-block-image size-large is-style-parallax s-intro__img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/u14.jpg' ) ); ?>" alt="Double-height living room with a linear fireplace" style="aspect-ratio:3/4;object-fit:cover"/></figure>
+			<figure class="wp-block-image size-large is-style-parallax s-intro__img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/u14.webp' ) ); ?>" alt="Double-height living room with a linear fireplace" style="aspect-ratio:3/4;object-fit:cover"/></figure>
 			<!-- /wp:image -->
 			<!-- wp:paragraph {"fontSize":"small","className":"s-muted"} -->
 			<p class="s-muted has-small-font-size">From Malibu to Montecito, we advise buyers and sellers of architectural residences, estates and off-market homes, with the same small team from first call to final signature.</p>

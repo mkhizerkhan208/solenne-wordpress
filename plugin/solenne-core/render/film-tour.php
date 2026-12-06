@@ -28,7 +28,7 @@ $n = count( $scenes );
 			<?php foreach ( $scenes as $i => $s ) : ?>
 				<?php $base = get_theme_file_uri( 'assets/video/' . $s[0] ); ?>
 				<video class="s-film__clip <?php echo 0 === $i ? 'is-active' : ''; ?>" muted loop playsinline preload="none"
-					poster="<?php echo esc_url( $base . '.jpg' ); ?>" data-src="<?php echo esc_url( $base . '.mp4' ); ?>" aria-hidden="true"></video>
+					poster="<?php echo esc_url( $base . '.webp' ); ?>" data-src="<?php echo esc_url( $base . '.mp4' ); ?>" aria-hidden="true"></video>
 			<?php endforeach; ?>
 			<div class="s-film__shade" aria-hidden="true"></div>
 		</div>

@@ -2,7 +2,9 @@
 
 A luxury real-estate website built as a **custom WordPress block theme + companion plugin**, from scratch, with no page builder and no premium plugins. It was made as a showcase by [Axelink Systems](https://axelink-systems.axelinksystems.workers.dev). *Solenne Estates is a fictional brand.*
 
-▶ **[Open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/mkhizerkhan208/solenne-wordpress/main/blueprint-live.json)**. It runs the full site, including wp-admin, in your browser through WordPress Playground. The first load takes about 1–2 minutes while WordPress boots and imports the demo content.
+▶ **[Open the live site](https://solenne.axelinksystems.com/)**. It opens instantly: a static snapshot of the WordPress front end on Cloudflare, with the forms answered by a small Worker using the plugin's rules (`static-demo/`).
+
+▶ **[Try it with wp-admin](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/mkhizerkhan208/solenne-wordpress/main/blueprint-live.json)**. It runs the full site, including wp-admin, in your browser through WordPress Playground. The first load takes about 1–2 minutes while WordPress boots and imports the demo content.
 
 ## What's inside
 
@@ -59,6 +61,10 @@ A luxury real-estate website built as a **custom WordPress block theme + compani
 - Full Site Editing block theme: `theme.json` design tokens (colour, fluid type, spacing), templates, template parts and patterns.
 - Every page is editable by the client in **Appearance → Editor**. Nothing is hard-coded in PHP templates.
 
+### Performance
+- Fonts, Leaflet and all theme images are served from the site itself; the two main fonts are preloaded.
+- Images are WebP; WordPress builds responsive sizes for the media library. Three.js loads as a minified ES module.
+
 ## Run it locally (no PHP, MySQL or XAMPP needed)
 
 ```bash
@@ -68,7 +74,9 @@ npx wp-playground-cli server --port 9400 \
   --mount-dir ./theme/solenne /wordpress/wp-content/themes/solenne \
   --blueprint ./blueprint.json --login
 ```
-Then open http://127.0.0.1:9400. Demo content is imported automatically.
+Then open http://127.0.0.1:9400.
+
+To rebuild the instant static preview (with the server running): `cd static-demo`, `node export.mjs http://127.0.0.1:9400 public`, `npx wrangler deploy`. Demo content is imported automatically.
 
 ## Install on a real WordPress site
 1. Upload `dist/solenne-core.zip` (Plugins → Add New → Upload) and activate it.
@@ -77,6 +85,6 @@ Then open http://127.0.0.1:9400. Demo content is imported automatically.
 
 ## Credits
 - Photography: [Unsplash](https://unsplash.com), Unsplash License.
-- Fonts: Cormorant Garamond and Manrope (Google Fonts, OFL).
-- Libraries: GSAP 3, Lenis and Leaflet, all loaded from public CDNs. Map data © OpenStreetMap contributors.
+- Fonts: Cormorant Garamond and Manrope (OFL), self-hosted in `theme/solenne/assets/fonts`.
+- Libraries: GSAP 3 and Lenis from jsDelivr; Leaflet bundled in `plugin/solenne-core/assets/vendor/leaflet`. Map data © OpenStreetMap contributors.
 - Built by **Muhammad Khizr Khan**, [Axelink Systems](https://axelink-systems.axelinksystems.workers.dev).

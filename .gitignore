@@ -1,2 +1,4 @@
 node_modules/
 dist/*.zip.tmp
+static-demo/public/
+static-demo/.wrangler/

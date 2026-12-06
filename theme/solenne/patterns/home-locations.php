@@ -7,10 +7,10 @@
  */
 
 $places = array(
-	array( 'Malibu', 'malibu', 'u01.jpg', 'Ocean-front and canyon' ),
-	array( 'Bel Air', 'bel-air', 'u07.jpg', 'Architectural estates' ),
-	array( 'Montecito', 'montecito', 'u03.jpg', 'Gardens and mountains' ),
-	array( 'Beverly Hills', 'beverly-hills', 'u08.jpg', 'Single-level pavilions' ),
+	array( 'Malibu', 'malibu', 'u01.webp', 'Ocean-front and canyon' ),
+	array( 'Bel Air', 'bel-air', 'u07.webp', 'Architectural estates' ),
+	array( 'Montecito', 'montecito', 'u03.webp', 'Gardens and mountains' ),
+	array( 'Beverly Hills', 'beverly-hills', 'u08.webp', 'Single-level pavilions' ),
 );
 ?>
 <!-- wp:group {"align":"full","className":"s-places","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"ivory","layout":{"type":"constrained","wideSize":"1440px"}} -->

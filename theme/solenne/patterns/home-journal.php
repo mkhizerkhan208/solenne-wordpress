@@ -29,8 +29,8 @@
 </div>
 <!-- /wp:group -->
 
-<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/img/u20.jpg' ) ); ?>","dimRatio":50,"overlayColor":"ink","minHeight":92,"minHeightUnit":"vh","contentPosition":"bottom left","align":"full","className":"s-closing"} -->
-<div class="wp-block-cover alignfull has-custom-content-position is-position-bottom-left s-closing" style="min-height:92vh"><span aria-hidden="true" class="wp-block-cover__background has-ink-background-color has-background-dim-50 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/u20.jpg' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
+<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/img/u20.webp' ) ); ?>","dimRatio":50,"overlayColor":"ink","minHeight":92,"minHeightUnit":"vh","contentPosition":"bottom left","align":"full","className":"s-closing"} -->
+<div class="wp-block-cover alignfull has-custom-content-position is-position-bottom-left s-closing" style="min-height:92vh"><span aria-hidden="true" class="wp-block-cover__background has-ink-background-color has-background-dim-50 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/u20.webp' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
 	<!-- wp:paragraph {"className":"is-style-eyebrow"} --><p class="is-style-eyebrow">Off-market</p><!-- /wp:paragraph -->
 	<!-- wp:heading {"className":"is-style-reveal","fontSize":"huge"} -->
 	<h2 class="wp-block-heading is-style-reveal has-huge-font-size">Some homes are <em>never listed.</em></h2>

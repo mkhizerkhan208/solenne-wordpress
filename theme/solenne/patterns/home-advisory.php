@@ -13,7 +13,7 @@
 		<!-- wp:column {"width":"46%","className":"s-advisory__media"} -->
 		<div class="wp-block-column s-advisory__media" style="flex-basis:46%">
 			<!-- wp:image {"aspectRatio":"4/5","scale":"cover","sizeSlug":"large","className":"is-style-parallax"} -->
-			<figure class="wp-block-image size-large is-style-parallax"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/u19.jpg' ) ); ?>" alt="Infinity pool above the ocean" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+			<figure class="wp-block-image size-large is-style-parallax"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/u19.webp' ) ); ?>" alt="Infinity pool above the ocean" style="aspect-ratio:4/5;object-fit:cover"/></figure>
 			<!-- /wp:image -->
 		</div>
 		<!-- /wp:column -->

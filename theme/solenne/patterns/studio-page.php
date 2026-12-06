@@ -16,7 +16,7 @@
 <!-- /wp:group -->
 
 <!-- wp:image {"align":"full","aspectRatio":"21/9","scale":"cover","sizeSlug":"full","className":"is-style-parallax"} -->
-<figure class="wp-block-image alignfull size-full is-style-parallax"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/u13.jpg' ) ); ?>" alt="Sunlit family room with sea views" style="aspect-ratio:21/9;object-fit:cover"/></figure>
+<figure class="wp-block-image alignfull size-full is-style-parallax"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/u13.webp' ) ); ?>" alt="Sunlit family room with sea views" style="aspect-ratio:21/9;object-fit:cover"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:columns {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"},"blockGap":{"left":"var:preset|spacing|60"}}}} -->

@@ -11,21 +11,21 @@ add_action(
 	'after_setup_theme',
 	static function () {
 		add_theme_support( 'editor-styles' );
-		add_editor_style( array( solenne_fonts_url(), 'assets/css/main.css' ) );
+		add_editor_style( array( 'assets/css/fonts.css', 'assets/css/main.css' ) );
 		add_theme_support( 'responsive-embeds' );
 		remove_theme_support( 'core-block-patterns' );
 	}
 );
 
 function solenne_fonts_url(): string {
-	return 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap';
+	return get_theme_file_uri( 'assets/css/fonts.css' );
 }
 
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		$v = SOLENNE_THEME_VERSION;
-		wp_enqueue_style( 'solenne-fonts', solenne_fonts_url(), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+		wp_enqueue_style( 'solenne-fonts', solenne_fonts_url(), array(), $v );
 		wp_enqueue_style( 'solenne', get_theme_file_uri( 'assets/css/main.css' ), array(), $v );
 
 		wp_register_script( 'gsap', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js', array(), '3.12.5', array( 'in_footer' => true ) );
@@ -39,7 +39,10 @@ add_action(
 add_action(
 	'wp_head',
 	static function () {
-		echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net">' . "\n";
+		foreach ( array( 'cormorant-garamond-normal-400-latin', 'manrope-normal-400-latin' ) as $font ) {
+			echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( "assets/fonts/$font.woff2" ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		}
+		echo '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' . "\n";
 		echo '<meta name="theme-color" content="#0e0e0c">' . "\n";
 		// Arriving from a residence card: keep the expanded photo on screen from the very first paint (see main.js).
 		echo "<script>(function(){try{var s=sessionStorage.getItem('s-expand');if(!s)return;sessionStorage.removeItem('s-expand');var h=document.documentElement;h.classList.add('s-arriving','s-seen','is-loaded');h.dataset.arrive=s;h.style.setProperty('--s-arrive','url(\"'+s.replace(/\"/g,'')+'\")');}catch(e){}})();</script>\n";

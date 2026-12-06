@@ -7,14 +7,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$image = $attributes['image'] ?: solenne_theme_img( 'u07.jpg' );
+$image = $attributes['image'] ?: solenne_theme_img( 'u07.webp' );
 $words = preg_split( '/\s+/', trim( (string) $attributes['heading'] ) );
 ?>
 <section <?php echo solenne_wrapper( 's-hero', array( 'data-s-hero' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<div class="s-hero__sticky">
 		<div class="s-hero__frame" data-s-hero-frame>
 			<?php if ( ! empty( $attributes['useVideo'] ) && file_exists( get_theme_file_path( 'assets/video/s01.mp4' ) ) ) : ?>
-				<video class="s-hero__img" src="<?php echo esc_url( get_theme_file_uri( 'assets/video/s01.mp4' ) ); ?>" poster="<?php echo esc_url( get_theme_file_uri( 'assets/video/s01.jpg' ) ); ?>" muted loop playsinline autoplay preload="auto" aria-hidden="true" data-s-hero-img></video>
+				<link rel="preload" as="image" href="<?php echo esc_url( get_theme_file_uri( 'assets/video/s01.webp' ) ); ?>" fetchpriority="high">
+				<?php // The poster paints first; the film is attached after the page has loaded (blocks-view.js). ?>
+				<video class="s-hero__img" data-src="<?php echo esc_url( get_theme_file_uri( 'assets/video/s01.mp4' ) ); ?>" poster="<?php echo esc_url( get_theme_file_uri( 'assets/video/s01.webp' ) ); ?>" muted loop playsinline preload="none" aria-hidden="true" data-s-hero-img></video>
 			<?php else : ?>
 				<img class="s-hero__img" src="<?php echo esc_url( $image ); ?>" alt="" fetchpriority="high" decoding="async" data-s-hero-img>
 			<?php endif; ?>
